@@ -2,7 +2,7 @@ services:
   trino:
     hostname: trino
     container_name: trino
-    image: trinodb/trino:474
+    image: trinodb/trino:405
     ports:
       - "8080:8080"
     volumes:
@@ -57,9 +57,27 @@ services:
     command: server /data --console-address ":9001"
     networks:
       - trino-network
+  cloudbeaver:
+    image: dbeaver/cloudbeaver:25.2.1
+    container_name: cloudbeaver
+    ports:
+      - "8978:8978"  # Port để truy cập web UI từ host
+    environment:
+      CB_ADMIN_NAME: cbadmin
+      CB_ADMIN_PASSWORD: cbadmin
+    volumes:
+      - cloudbeaver-data:/opt/cloudbeaver/workspace
+    networks:
+      - trino-network
+    depends_on:
+      - postgres
+      - trino
+      - hive-metastore
+      - minio
 
 volumes:
   minio-data:
   postgres-data:
+  cloudbeaver-data:
 networks:
   trino-network:
