@@ -2,7 +2,7 @@ services:
   trino:
     hostname: trino
     container_name: trino
-    image: trinodb/trino:405
+    image: trinodb/trino:477
     ports:
       - "8080:8080"
     volumes:
@@ -52,6 +52,7 @@ services:
     environment:
       MINIO_ROOT_USER: minio-admin
       MINIO_ROOT_PASSWORD: minio-admin
+      MINIO_REGION: us-east-1
     volumes:
       - minio-data:/data
     command: server /data --console-address ":9001"
